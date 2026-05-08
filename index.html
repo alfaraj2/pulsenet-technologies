@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PulseNet Technologies – Enterprise Network Solutions</title>
+<meta name="description" content="PulseNet Technologies provides enterprise-grade networking, cloud infrastructure, and cybersecurity solutions.">
+<meta name="keywords" content="networking, cloud, cybersecurity, enterprise, IT solutions">
+<meta name="author" content="PulseNet Technologies">
+<!-- Tech stack hints for OSINT -->
+<meta name="generator" content="WordPress 6.4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap">
+<style>
+  :root {
+    --bg: #050a12;
+    --surface: #0b1624;
+    --border: #1a2d45;
+    --accent: #00c6ff;
+    --accent2: #0072ff;
+    --text: #c8d8e8;
+    --text-dim: #5a7a96;
+    --white: #f0f8ff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,198,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,198,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 6%;
+    background: rgba(5,10,18,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem; font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a {
+    color: var(--text-dim); text-decoration: none;
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--accent); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #fff !important; padding: 0.5rem 1.3rem;
+    border-radius: 6px; font-weight: 600 !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 92vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 6% 4rem;
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 0.35rem 1rem; border-radius: 100px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 800; line-height: 1.05;
+    color: var(--white);
+    max-width: 900px;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+  h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    max-width: 580px; margin: 1.8rem auto 0;
+    color: var(--text-dim); font-size: 1.1rem;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; margin-top: 2.5rem; justify-content: center;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+  .btn {
+    padding: 0.85rem 2rem; border-radius: 8px;
+    font-weight: 600; font-size: 0.95rem;
+    cursor: pointer; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(0,198,255,0.3);
+  }
+  .btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: var(--surface);
+  }
+
+  /* ── STATS ── */
+  .stats {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 1px; background: var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat {
+    background: var(--bg);
+    padding: 2.5rem 2rem; text-align: center;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem; font-weight: 800;
+    color: var(--accent);
+  }
+  .stat-label { color: var(--text-dim); font-size: 0.85rem; margin-top: 0.3rem; }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; padding: 6rem 6%; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; color: var(--white);
+    line-height: 1.15;
+    max-width: 600px;
+  }
+  .section-intro { max-width: 560px; color: var(--text-dim); margin-top: 1rem; }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .card-icon {
+    width: 48px; height: 48px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(0,114,255,0.2), rgba(0,198,255,0.2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.2rem;
+  }
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    color: var(--white); font-size: 1.1rem; margin-bottom: 0.6rem;
+  }
+  .card p { color: var(--text-dim); font-size: 0.9rem; }
+
+  /* ── TECH STACK ── */
+  .tech-section { background: var(--surface); }
+  .tech-grid {
+    display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem;
+  }
+  .tech-tag {
+    border: 1px solid var(--border);
+    color: var(--text); font-size: 0.85rem;
+    padding: 0.5rem 1.2rem; border-radius: 100px;
+    background: var(--bg);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── TEAM ── */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .member {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.8rem;
+    text-align: center;
+  }
+  .avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; margin: 0 auto 1rem;
+  }
+  .member h3 { color: var(--white); font-size: 1rem; margin-bottom: 0.2rem; }
+  .member .role { color: var(--accent); font-size: 0.8rem; margin-bottom: 0.5rem; }
+  .member .email {
+    color: var(--text-dim); font-size: 0.78rem;
+    font-family: monospace;
+    word-break: break-all;
+  }
+
+  /* ── SUBDOMAINS ── */
+  .subdomain-list {
+    display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem;
+  }
+  .sub-tag {
+    background: rgba(0,198,255,0.05);
+    border: 1px solid rgba(0,198,255,0.2);
+    color: var(--accent); font-size: 0.82rem;
+    padding: 0.4rem 1rem; border-radius: 6px;
+    font-family: monospace;
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; margin-top: 3rem;
+  }
+  .contact-info p { color: var(--text-dim); margin-bottom: 1.5rem; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .contact-item-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 1rem;
+  }
+  .contact-item-text span { display: block; font-size: 0.8rem; color: var(--text-dim); }
+  .contact-item-text strong { color: var(--white); font-size: 0.95rem; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-form input,
+  .contact-form textarea {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); padding: 0.9rem 1.2rem; border-radius: 8px;
+    font-family: inherit; font-size: 0.9rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--accent); }
+  .contact-form textarea { height: 130px; resize: vertical; }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 3rem 6%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { color: var(--text-dim); text-decoration: none; font-size: 0.85rem; }
+  .footer-links a:hover { color: var(--accent); }
+  footer p { color: var(--text-dim); font-size: 0.82rem; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Pulse<span>Net</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#infrastructure">Infrastructure</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://portal.pulsenet-technologies.com" class="nav-cta">Client Portal</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Enterprise Network Solutions Since 2011</div>
+  <h1>Connecting the Future of <span>Enterprise Infrastructure</span></h1>
+  <p>PulseNet Technologies delivers reliable, secure, and scalable network solutions for global enterprises. Trusted by 300+ organizations worldwide.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn btn-primary">Request a Demo</a>
+    <a href="#services" class="btn btn-secondary">Our Services</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">300+</div><div class="stat-label">Enterprise Clients</div></div>
+  <div class="stat"><div class="stat-num">12</div><div class="stat-label">Years in Operation</div></div>
+  <div class="stat"><div class="stat-num">4</div><div class="stat-label">Global Offices</div></div>
+  <div class="stat"><div class="stat-num">99.98%</div><div class="stat-label">Uptime SLA</div></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What We Do</div>
+  <h2>End-to-End Network & Security Services</h2>
+  <p class="section-intro">From SD-WAN deployment to zero-trust architecture, our certified engineers handle it all.</p>
+  <div class="services-grid">
+    <div class="card">
+      <div class="card-icon">🌐</div>
+      <h3>SD-WAN & Network Design</h3>
+      <p>Custom wide-area network architectures built for performance, redundancy, and low latency across global branches.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">☁️</div>
+      <h3>Cloud Infrastructure</h3>
+      <p>AWS, Azure, and GCP deployment with automated provisioning via Terraform and Ansible pipelines.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔒</div>
+      <h3>Cybersecurity & SOC</h3>
+      <p>24/7 threat monitoring, SIEM management, penetration testing, and incident response services.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>Network Analytics</h3>
+      <p>Real-time traffic analysis, anomaly detection, and capacity planning powered by our proprietary dashboard.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛡️</div>
+      <h3>Zero Trust Architecture</h3>
+      <p>Identity-first security frameworks ensuring least-privilege access across hybrid environments.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔧</div>
+      <h3>Managed IT Support</h3>
+      <p>Dedicated support teams with guaranteed 4-hour SLA response for critical infrastructure incidents.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="infrastructure" class="tech-section">
+  <div class="section-label">Technology Stack</div>
+  <h2>Built on Industry-Leading Platforms</h2>
+  <p class="section-intro">Our infrastructure leverages the tools enterprises trust most.</p>
+  <div class="tech-grid">
+    <span class="tech-tag">Cisco IOS-XE 17.x</span>
+    <span class="tech-tag">Juniper Junos</span>
+    <span class="tech-tag">Palo Alto PAN-OS</span>
+    <span class="tech-tag">AWS VPC</span>
+    <span class="tech-tag">Azure ExpressRoute</span>
+    <span class="tech-tag">Terraform 1.6</span>
+    <span class="tech-tag">Ansible AWX</span>
+    <span class="tech-tag">Splunk SIEM</span>
+    <span class="tech-tag">Zabbix 6.4</span>
+    <span class="tech-tag">Docker / Kubernetes</span>
+    <span class="tech-tag">NGINX 1.24</span>
+    <span class="tech-tag">Ubuntu 22.04 LTS</span>
+    <span class="tech-tag">Apache 2.4</span>
+    <span class="tech-tag">MySQL 8.0</span>
+    <span class="tech-tag">OpenVPN</span>
+    <span class="tech-tag">WireGuard VPN</span>
+  </div>
+
+  <div style="margin-top: 3rem;">
+    <div class="section-label">Internal Subdomains (Public-Facing)</div>
+    <div class="subdomain-list">
+      <span class="sub-tag">portal.pulsenet-technologies.com</span>
+      <span class="sub-tag">mail.pulsenet-technologies.com</span>
+      <span class="sub-tag">vpn.pulsenet-technologies.com</span>
+      <span class="sub-tag">api.pulsenet-technologies.com</span>
+      <span class="sub-tag">dev.pulsenet-technologies.com</span>
+      <span class="sub-tag">staging.pulsenet-technologies.com</span>
+      <span class="sub-tag">monitor.pulsenet-technologies.com</span>
+      <span class="sub-tag">ftp.pulsenet-technologies.com</span>
+      <span class="sub-tag">blog.pulsenet-technologies.com</span>
+      <span class="sub-tag">support.pulsenet-technologies.com</span>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-label">Our Team</div>
+  <h2>Meet the Leadership</h2>
+  <p class="section-intro">A team of certified engineers and security professionals driving innovation.</p>
+  <div class="team-grid">
+    <div class="member">
+      <div class="avatar">👨‍💼</div>
+      <h3>Abdulrahman Alfaraj</h3>
+      <div class="role">Chief Executive Officer</div>
+      <div class="email">a.alfaraj@pulsenet-technologies.com</div>
+    </div>
+    <div class="member">
+      <div class="avatar">👨‍💻</div>
+      <h3>Naser</h3>
+      <div class="role">Chief Technology Officer</div>
+      <div class="email">naser@pulsenet-technologies.com</div>
+    </div>
+    <div class="member">
+      <div class="avatar">👨‍🔧</div>
+      <h3>Rayan</h3>
+      <div class="role">Head of Network Engineering</div>
+      <div class="email">rayan@pulsenet-technologies.com</div>
+    </div>
+    <div class="member">
+      <div class="avatar">👨‍🔒</div>
+      <h3>Tariq</h3>
+      <div class="role">SOC Manager</div>
+      <div class="email">tariq@pulsenet-technologies.com</div>
+    </div>
+    <div class="member">
+      <div class="avatar">👨‍💻</div>
+      <h3>Nayf</h3>
+      <div class="role">Cloud Architect</div>
+      <div class="email">nayf@pulsenet-technologies.com</div>
+    </div>
+    <div class="member">
+      <div class="avatar">👨‍📊</div>
+      <h3>Badr</h3>
+      <div class="role">HR & Talent Acquisition</div>
+      <div class="email">badr@pulsenet-technologies.com</div>
+    </div>
+  </div>
+
+  <!-- LinkedIn-style employee hints -->
+  <div style="margin-top: 2.5rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;">
+    <p style="color: var(--text-dim); font-size: 0.85rem;">
+      🔗 Find our team on LinkedIn: search <strong style="color: var(--accent);">"PulseNet Technologies"</strong> — 38 employees listed.<br>
+      📂 Open positions posted on: <strong style="color: var(--accent);">careers.pulsenet-technologies.com</strong>
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--surface);">
+  <div class="section-label">Get In Touch</div>
+  <h2>Let's Build Your Network</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>Reach out to our team for a free network assessment and proposal tailored to your infrastructure needs.</p>
+      <div class="contact-item">
+        <div class="contact-item-icon">📧</div>
+        <div class="contact-item-text">
+          <span>General Enquiries</span>
+          <strong>info@pulsenet-technologies.com</strong>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🔒</div>
+        <div class="contact-item-text">
+          <span>Security Team</span>
+          <strong>security@pulsenet-technologies.com</strong>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🛠️</div>
+        <div class="contact-item-text">
+          <span>Technical Support</span>
+          <strong>support@pulsenet-technologies.com</strong>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div class="contact-item-text">
+          <span>الهاتف (المقر الرئيسي - حائل)</span>
+          <strong>+966 16 532 7845</strong>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div class="contact-item-text">
+          <span>Headquarters</span>
+          <strong>طريق الملك عبدالعزيز، حائل 55421، المملكة العربية السعودية</strong>
+        </div>
+      </div>
+    </div>
+    <div>
+      <form class="contact-form">
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Work Email">
+        <input type="text" placeholder="Company Name">
+        <textarea placeholder="Describe your requirements..."></textarea>
+        <button type="submit" class="btn btn-primary" style="border:none;">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Pulse<span>Net</span> <span style="color:var(--text-dim); font-size:0.75rem; font-weight:400; margin-left:1rem;">© 2024 PulseNet Technologies Ltd. All rights reserved.</span></div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#">Sitemap</a>
+    <a href="https://status.pulsenet-technologies.com">Status</a>
+    <a href="https://admin.pulsenet-technologies.com">Admin</a>
+  </div>
+  <p>مسجلة في المملكة العربية السعودية · السجل التجاري: 5850123456 · حائل</p>
+</footer>
+
+</body>
+</html>
